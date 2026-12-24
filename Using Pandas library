@@ -1,0 +1,30 @@
+import pandas as pd
+
+# Food waste data
+data = {
+    'Food_Item': ['Rice', 'Bread', 'Milk', 'Rice', 'Vegetables'],
+    'Quantity_Wasted': [2, 5, 1, 3, 4],
+    'Cost': [40, 25, 30, 60, 50]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+print("Food Waste Report:")
+print(df)
+
+# Calculate total wasted quantity
+print("\nTotal Food Wasted:")
+print(df['Quantity_Wasted'].sum(), "units")
+
+# Calculate total money wasted
+print("\nTotal Money Wasted:")
+print((df['Quantity_Wasted'] * df['Cost']).sum())
+
+# Find most wasted food
+print("\nMost Wasted Food:")
+print(df.groupby('Food_Item')['Quantity_Wasted'].sum().idxmax())
+
+# Display food items wasted above 2 units
+print("\nHigh Waste Items:")
+print(df[df['Quantity_Wasted'] > 2])
