@@ -1,0 +1,36 @@
+import pandas as pd
+
+# Electricity consumption data
+data = {
+    'Day': ['Monday', 'Tuesday', 'Wednesday',
+            'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    'Units_Consumed': [5, 7, 4, 8, 6, 10, 9]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+print("Electricity Consumption Report:")
+print(df)
+
+# Calculate total consumption
+print("\nTotal Units Consumed:")
+print(df['Units_Consumed'].sum())
+
+# Calculate average consumption
+print("\nAverage Daily Consumption:")
+print(df['Units_Consumed'].mean())
+
+# Find highest consumption day
+print("\nHighest Consumption Day:")
+print(df.loc[df['Units_Consumed'].idxmax()])
+
+# Find days with consumption above 6 units
+print("\nHigh Electricity Usage Days:")
+print(df[df['Units_Consumed'] > 6])
+
+# Calculate electricity bill (Rs. 8 per unit)
+df['Bill'] = df['Units_Consumed'] * 8
+
+print("\nElectricity Bill:")
+print(df[['Day', 'Bill']])
